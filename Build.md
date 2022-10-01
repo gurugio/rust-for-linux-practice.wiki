@@ -71,7 +71,7 @@ At the moment it requries rucst 1.62.0.
 2. enable Kernel hacking -> Rust hacking -> all
 3. enable Kernel hacking -> Sample kernel code -> Rust samples -> all
 
-Now let's start:
+Now let's start the kernel building.
 * LLVM=1: use llvm toolchain
 * j8: use 8 cores for faster build
 ```
