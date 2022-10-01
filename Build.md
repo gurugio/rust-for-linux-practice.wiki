@@ -41,7 +41,8 @@ qemu-system-aarch64 \
 
 # First build
 
-I downloaded the source code and checked if it's ready.
+First I installed rustup: https://rustup.rs/
+I downloaded the source code of rust-for-linux and checked if build tools are ready.
 
 ```
 gurugio@debian:~/linux$ git remote -v
@@ -55,3 +56,7 @@ gurugio@debian:~/linux$ make LLVM=1 rustavailable
 make: *** [Makefile:1812: rustavailable] Error 1
 ```
 
+Fortunately the document(https://github.com/Rust-for-Linux/linux/blob/rust/Documentation/rust/quick-start.rst) explains what to do:
+* https://github.com/Rust-for-Linux/linux/blob/rust/Documentation/rust/quick-start.rst#bindgen
+
+And also I installed other tools according to the quick-start document: libclang, rustfmt and etc
