@@ -1,1 +1,2 @@
-Welcome to the rust-for-linux-practice wiki!
+
+[Build](https://github.com/gurugio/rust-for-linux-practice/wiki/Build)
