@@ -81,3 +81,5 @@ You would get a build error "linker 'ld.lld' not found" if you don't install llv
 If you got an error "openssl/opensslv.h file not found", then install "libssl-dev" package.
 You might got some more errors "SOMETHING not found".
 IF so, just google that error message and find which package you should install.
+Most of the errors are not related to RUST.
+Kernel building has many dependencies.
