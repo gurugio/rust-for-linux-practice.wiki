@@ -99,5 +99,61 @@ scripts/config --disable SYSTEM_REVOCATION_KEYS
 scripts/config --disable SYSTEM_TRUSTED_KEYS
 ```
 
-# Install new kernel
+## Install new kernel
 
+Install kernel image in the VM:
+```
+sudo make modules_install
+sudo make install
+```
+
+Copy the kernel and ramdisk images out of the VM: (Only for my environment)
+```
+user@giomac debian % scp -P 2222 gurugio@localhost:/boot/vmlinuz-6.0.0-rc7+ .
+vmlinuz-6.0.0-rc7+                                                                          100%   21MB 210.7MB/s   00:00
+user@giomac debian % scp -P 2222 gurugio@localhost:/boot/initrd.img-6.0.0-rc7+ .
+initrd.img-6.0.0-rc7+                                                                       100%   29MB 131.7MB/s   00:00
+user@giomac debian % ls
+boot.sh				initrd.img-6.0.0-rc7+		vmlinuz-5.10.0-18-arm64
+disk.qcow2			install.sh			vmlinuz-6.0.0-rc7+
+initrd.img-5.10.0-18-arm64	tmp
+```
+
+Run qemu with new kernel and ramdisk images:
+```
+user@giomac debian % cat boot.sh
+#!/bin/bash
+#-kernel ./vmlinuz-5.10.0-18-arm64 -initrd ./initrd.img-5.10.0-18-arm64
+qemu-system-aarch64 \
+    -accel hvf \
+    -M virt,highmem=on \
+    -cpu host \
+    -smp 4 \
+    -m 4096 \
+    -net nic -net user,hostfwd=tcp::2222-:22 \
+    -append "root=/dev/vda2 console=ttyAMA0" \
+    -drive if=virtio,file=./disk.qcow2,format=qcow2,id=hd \
+    -device intel-hda -device hda-duplex -nographic \
+    -kernel ./vmlinuz-6.0.0-rc7+ -initrd ./initrd.img-6.0.0-rc7+
+user@giomac debian % ./boot.sh
+[    1.508599] IPv6: ADDRCONF(NETDEV_CHANGE): enp0s1: link becomes ready
+         Starting Update UTMP about System Runlevel Changes...
+[  OK  ] Finished Update UTMP about System Runlevel Changes.
+
+Debian GNU/Linux 11 debian ttyAMA0
+
+debian login: gurugio
+Password:
+Linux debian 6.0.0-rc7+ #1 SMP Sat Oct 1 03:12:46 EDT 2022 aarch64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Sat Oct  1 02:53:44 EDT 2022 from 10.0.2.2 on pts/0
+You have mail.
+[    7.973924] systemd-journald[199]: File /var/log/journal/96f7637ea19641b5b53ed6a3a1b28059/user-1000.journal corrupted or uncleanly shut down, renaming and replacing.
+gurugio@debian:~$ uname -a
+Linux debian 6.0.0-rc7+ #1 SMP Sat Oct 1 03:12:46 EDT 2022 aarch64 GNU/Linux
