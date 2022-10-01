@@ -1,2 +1,57 @@
 How to build
 
+reference: https://github.com/Rust-for-Linux/linux/blob/rust/Documentation/rust/quick-start.rst
+
+# Creating a VM
+
+I've just installed ARM64 debian with Qemu on my macbook.
+* http://phwl.org/2022/qemu-aarch64-debian/
+
+That document does not use the HW accellator.
+So I used below commands.
+
+```
+user@giomac debian % cat install.sh
+#!/bin/bash
+qemu-system-aarch64 \
+    -accel hvf \
+    -M virt,highmem=on \
+    -cpu host \
+    -smp 4 \
+    -m 4096 \
+    -net nic -net user \
+    -kernel ./linux -initrd ./initrd.gz -append "console=ttyAMA0" \
+    -hda ./disk.qcow2 \
+    -drive file=./debian-11.5.0-arm64-netinst.iso,id=cdrom,if=none,media=cdrom \
+    -device virtio-scsi-device -device scsi-cd,drive=cdrom -nographic
+user@giomac debian % cat boot.sh
+#!/bin/bash
+qemu-system-aarch64 \
+    -accel hvf \
+    -M virt,highmem=on \
+    -cpu host \
+    -smp 4 \
+    -m 4096 \
+    -net nic -net user,hostfwd=tcp::2222-:22 \
+    -kernel ./vmlinuz-5.10.0-18-arm64 -initrd ./initrd.img-5.10.0-18-arm64 \
+    -append "root=/dev/vda2 console=ttyAMA0" \
+    -drive if=virtio,file=./disk.qcow2,format=qcow2,id=hd \
+    -device intel-hda -device hda-duplex -nographic
+```
+
+# First build
+
+I downloaded the source code and checked if it's ready.
+
+```
+gurugio@debian:~/linux$ git remote -v
+origin	https://github.com/Rust-for-Linux/linux.git (fetch)
+origin	https://github.com/Rust-for-Linux/linux.git (push)
+
+gurugio@debian:~/linux$ make LLVM=1 rustavailable
+***
+*** Rust bindings generator 'bindgen' could not be found.
+***
+make: *** [Makefile:1812: rustavailable] Error 1
+```
+
