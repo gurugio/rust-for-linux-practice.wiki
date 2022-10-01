@@ -91,3 +91,6 @@ Solving "No rule to make target 'debian/canonical-certs.pem', needed by 'certs/x
 scripts/config --disable SYSTEM_REVOCATION_KEYS
 scripts/config --disable SYSTEM_TRUSTED_KEYS
 ```
+
+# Install new kernel
+
