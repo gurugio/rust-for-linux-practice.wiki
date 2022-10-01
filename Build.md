@@ -71,6 +71,13 @@ At the moment it requries rucst 1.62.0.
 2. enable Kernel hacking -> Rust hacking -> all
 3. enable Kernel hacking -> Sample kernel code -> Rust samples -> all
 
+Now let's start:
+* LLVM=1: use llvm build tool
+* j8: use 8 cores for faster build
+```
+make LLVM=1 -j8
+```
+
 ## install clang, llvm, lld and etc.
 ```
 sudo apt install clang llvm lld
