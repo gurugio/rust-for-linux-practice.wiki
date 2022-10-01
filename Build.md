@@ -39,10 +39,10 @@ qemu-system-aarch64 \
     -device intel-hda -device hda-duplex -nographic
 ```
 
-# First build
+# First try
 
-First I installed rustup: https://rustup.rs/
-I downloaded the source code of rust-for-linux and checked if build tools are ready.
+Of course I already installed rustup: https://rustup.rs/
+So I downloaded the source code of rust-for-linux and checked if build tools are ready as the document shows.
 
 ```
 gurugio@debian:~/linux$ git remote -v
