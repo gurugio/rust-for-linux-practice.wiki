@@ -59,4 +59,25 @@ make: *** [Makefile:1812: rustavailable] Error 1
 Fortunately the document(https://github.com/Rust-for-Linux/linux/blob/rust/Documentation/rust/quick-start.rst) explains what to do:
 * https://github.com/Rust-for-Linux/linux/blob/rust/Documentation/rust/quick-start.rst#bindgen
 
-And also I installed other tools according to the quick-start document: libclang, rustfmt and etc
+And also I installed other tools according to the quick-start document: rustc, libclang, rustfmt and etc.
+*Even if you already installed rustc, you HAVE TO override the rustc with the version inside of the source tree.*
+At the moment it requries rucst 1.62.0.
+
+# Building kernel
+
+*WARN!: The config file for ARM64 enables CONFIG_MODVERSIONS. That disables CONFIG_RUST accordingly. Disable CONFIG_MODVERSIONS and then you can see the selection menu for CONFIG_RUST.*
+
+1. enable CONFIG_RUST in "General setup"
+2. enable Kernel hacking -> Rust hacking -> all
+3. enable Kernel hacking -> Sample kernel code -> Rust samples -> all
+
+First install clang and llvm.
+```
+sudo apt install clang llvm lld
+```
+
+You would get a build error "linker 'ld.lld' not found" if you don't install llvm and lld.
+
+If you got an error "openssl/opensslv.h file not found", then install "libssl-dev" package.
+You might got some more errors "SOMETHING not found".
+IF so, just google that error message and find which package you should install.
