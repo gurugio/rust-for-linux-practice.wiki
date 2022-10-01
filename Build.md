@@ -71,7 +71,7 @@ At the moment it requries rucst 1.62.0.
 2. enable Kernel hacking -> Rust hacking -> all
 3. enable Kernel hacking -> Sample kernel code -> Rust samples -> all
 
-First install clang and llvm.
+## install clang, llvm, lld and etc.
 ```
 sudo apt install clang llvm lld
 ```
@@ -83,3 +83,11 @@ You might got some more errors "SOMETHING not found".
 IF so, just google that error message and find which package you should install.
 Most of the errors are not related to RUST.
 Kernel building has many dependencies.
+
+## more errors
+
+Solving "No rule to make target 'debian/canonical-certs.pem', needed by 'certs/x509_certificate_list'." error
+```
+scripts/config --disable SYSTEM_REVOCATION_KEYS
+scripts/config --disable SYSTEM_TRUSTED_KEYS
+```
