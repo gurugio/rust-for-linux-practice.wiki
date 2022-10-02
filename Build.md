@@ -1,3 +1,11 @@
+- [Creating a VM](#creating-a-vm)
+- [First try](#first-try)
+- [Building kernel](#building-kernel)
+  * [install clang, llvm, lld and etc.](#install-clang--llvm--lld-and-etc)
+  * [more errors](#more-errors)
+  * [Install new kernel](#install-new-kernel)
+
+
 How to build
 
 reference: https://github.com/Rust-for-Linux/linux/blob/rust/Documentation/rust/quick-start.rst
