@@ -15,7 +15,7 @@ Install rust-analyzer to use "go to definition"
 - `go to definition` works for core macros and functions
   * For example, click `File` with right mouse button and select "go to definition".
   * VSCode opens rust/kernel/file.rs and shows `pub struct File` structure.
-- install an extension "Emacs Keymap"
+- install an extension "Emacs Friendly Keymap"
 
 Build and load rust modules
 - edit source and open the terminal (short-key is Ctrl+`)
